@@ -1,0 +1,37 @@
+---
+title: "Insurance Renewal-Prep Prototype"
+subtitle: "Two-day take-home build sprint · selected 1 of 2 from ~450 applicants"
+description: "A Streamlit and Gemini tool that turns the messy documents behind a commercial insurance renewal into a structured brief an agent can edit and approve."
+date: "2026-06-08"
+order: 3
+tags: ["LLM"]
+stack: ["Python", "Streamlit", "Gemini API (gemini-2.5-flash)", "Pydantic", "pdfplumber"]
+github: "https://github.com/tabeenraoof/renewal-prep-assistant"
+status: "Complete"
+---
+
+## Overview
+
+A two-day take-home build sprint, and the one that led to my role at [Xylo AI Studios](/work/xylo): selected 1 of 2 from about 450 applicants.
+
+Regional insurance agencies have to prepare every commercial policy before it renews. The information is real but scattered: a declaration-page PDF (sometimes a scan), a thread of client emails, and a row in an agency-management system that someone half filled in. Today an account manager reassembles it by hand, client by client.
+
+This tool turns that pile into a structured Renewal Prep Brief that the agent edits and approves. It's built for the agent, never the client: it doesn't write or send anything to anyone.
+
+## How it works
+
+1. **Ingests** the documents. Text PDFs are read locally; a scanned PDF is detected and sent to the model as a document instead.
+2. **Extracts** policy and account facts into a typed schema (the first Gemini call), normalizing money and five different date formats — and when two documents disagree, it **flags the conflict instead of silently guessing**.
+3. **Synthesizes** retention signals (the second Gemini call): what the client cares about, open issues, and suggestions for the agent. It also surfaces real coverage gaps in the existing policy, with evidence, and holds them back when the timing is wrong, such as a client in the middle of a complaint.
+4. **Computes** days to expiration, renewal stage and premium trend in plain code, not by the model, so they're deterministic.
+
+The agent then reviews and edits every field and approves the brief: a human stays in the loop. A dashboard ages the whole book of business by how close each policy is to expiring, so the accounts that need attention come first.
+
+It runs on 18 deliberately messy synthetic clients, and starts in a mock mode with no API key needed, so anyone can click through the full flow.
+
+## What breaks at scale
+
+- **Carrier-specific layouts.** Real carriers' declaration pages vary far more than synthetic ones; extraction would need per-carrier examples.
+- **Scan quality.** Fax-quality scans and handwriting degrade extraction, so a real deployment needs a confidence gate and a human review queue.
+- **Over-confident extractions.** Conflict flagging and the mandatory approval step are the guardrail; at volume you'd also want field-level confidence scores.
+- **The agency-management system is the source of truth,** not the documents. Production would need a real integration and a rule for which source wins when they disagree.

@@ -30,12 +30,12 @@ const jetbrainsMono = JetBrains_Mono({
 // Site-wide metadata. Per-page pages can override individual fields.
 // metadataBase is what Next uses to resolve relative OG image URLs.
 const SITE_DESCRIPTION =
-  "Forward deployed engineer in the Bay Area building backend and AI systems for customers: Python services, PostgreSQL and Google Cloud pipelines on live client data, plus applied computer-vision research.";
+  "Software engineer in the Bay Area building backend and AI systems: Python services, PostgreSQL and Google Cloud pipelines on live client data, plus applied computer-vision research.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://tabeen.dev"),
   title: {
-    default: "Tabeen Raoof — Forward Deployed Engineer",
+    default: "Tabeen Raoof — Software Engineer",
     template: "%s · tabeen.dev",
   },
   description: SITE_DESCRIPTION,
@@ -48,13 +48,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://tabeen.dev",
     siteName: "tabeen.dev",
-    title: "Tabeen Raoof — Forward Deployed Engineer",
+    title: "Tabeen Raoof — Software Engineer",
     description: SITE_DESCRIPTION,
     images: [{ url: "/api/og?title=Software+engineer+building+backend+and+AI+systems.", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tabeen Raoof — Forward Deployed Engineer",
+    title: "Tabeen Raoof — Software Engineer",
     description: SITE_DESCRIPTION,
     images: ["/api/og?title=Software+engineer+building+backend+and+AI+systems."],
   },

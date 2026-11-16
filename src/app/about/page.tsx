@@ -5,7 +5,7 @@ import { NowLine } from "@/components/NowLine";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Forward deployed engineer in the Bay Area — background, experience, and how to get in touch.",
+    "Software engineer in the Bay Area — background, experience, and how to get in touch.",
   alternates: { canonical: "https://tabeen.dev/about" },
 };
 
@@ -101,8 +101,8 @@ export default function AboutPage() {
 
         <div className="prose">
           <p>
-            I&apos;m Tabeen Raoof, a Bay Area forward deployed engineer who
-            builds backend and AI systems for customers. I&apos;m finishing an
+            I&apos;m Tabeen Raoof, a Bay Area software engineer who builds
+            backend and AI systems. I&apos;m finishing an
             MS in Computer Science (AI/ML) at SFBU, graduating December 2026.
           </p>
 
@@ -114,7 +114,7 @@ export default function AboutPage() {
             working fixes, and it shapes how I work: I care about technical
             depth, but I also think hard about who the user is and what
             problem the system actually solves. Next, I want to build AI
-            products in a forward deployed engineering role.
+            products in a software engineering role.
           </p>
 
           <p>

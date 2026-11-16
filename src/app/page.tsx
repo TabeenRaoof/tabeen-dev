@@ -14,23 +14,23 @@ import { NowLine } from "@/components/NowLine";
 //   4. Recent notes — last 3 posts (only shown if any exist)
 
 const DESCRIPTION =
-  "Forward deployed engineer in the Bay Area building backend and AI systems for customers: Python services, PostgreSQL and Google Cloud pipelines on live client data, plus applied computer-vision research.";
+  "Software engineer in the Bay Area building backend and AI systems: Python services, PostgreSQL and Google Cloud pipelines on live client data, plus applied computer-vision research.";
 
 export const metadata: Metadata = {
-  title: "Tabeen Raoof — Forward Deployed Engineer",
+  title: "Tabeen Raoof — Software Engineer",
   description: DESCRIPTION,
   alternates: {
     canonical: "https://tabeen.dev",
   },
   openGraph: {
-    title: "Tabeen Raoof — Forward Deployed Engineer",
+    title: "Tabeen Raoof — Software Engineer",
     description: DESCRIPTION,
     url: "https://tabeen.dev",
     images: [{ url: "/api/og?title=Software+engineer+building+backend+and+AI+systems.", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tabeen Raoof — Forward Deployed Engineer",
+    title: "Tabeen Raoof — Software Engineer",
     description: DESCRIPTION,
     images: ["/api/og?title=Software+engineer+building+backend+and+AI+systems."],
   },
@@ -42,7 +42,7 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Tabeen Raoof",
-  jobTitle: "Forward Deployed Engineer",
+  jobTitle: "Software Engineer",
   alumniOf: {
     "@type": "CollegeOrUniversity",
     name: "San Francisco Bay University",
