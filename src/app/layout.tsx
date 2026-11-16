@@ -50,13 +50,13 @@ export const metadata: Metadata = {
     siteName: "tabeen.dev",
     title: "Tabeen Raoof — Forward Deployed Engineer",
     description: SITE_DESCRIPTION,
-    images: [{ url: "/api/og?title=Forward+deployed+engineer+building+backend+and+AI+systems+for+customers.", width: 1200, height: 630 }],
+    images: [{ url: "/api/og?title=Software+engineer+building+backend+and+AI+systems.", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Tabeen Raoof — Forward Deployed Engineer",
     description: SITE_DESCRIPTION,
-    images: ["/api/og?title=Forward+deployed+engineer+building+backend+and+AI+systems+for+customers."],
+    images: ["/api/og?title=Software+engineer+building+backend+and+AI+systems."],
   },
 };
 

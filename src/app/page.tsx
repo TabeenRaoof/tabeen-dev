@@ -26,13 +26,13 @@ export const metadata: Metadata = {
     title: "Tabeen Raoof — Forward Deployed Engineer",
     description: DESCRIPTION,
     url: "https://tabeen.dev",
-    images: [{ url: "/api/og?title=Forward+deployed+engineer+building+backend+and+AI+systems+for+customers.", width: 1200, height: 630 }],
+    images: [{ url: "/api/og?title=Software+engineer+building+backend+and+AI+systems.", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Tabeen Raoof — Forward Deployed Engineer",
     description: DESCRIPTION,
-    images: ["/api/og?title=Forward+deployed+engineer+building+backend+and+AI+systems+for+customers."],
+    images: ["/api/og?title=Software+engineer+building+backend+and+AI+systems."],
   },
 };
 
@@ -79,19 +79,20 @@ export default function HomePage() {
           Tabeen Raoof — Bay Area
         </p>
         <h1 className="text-4xl sm:text-5xl text-ink mb-6">
-          Forward deployed engineer building{" "}
-          <em className="text-accent italic font-serif">backend and AI systems</em>{" "}
-          for customers.
+          Software engineer building{" "}
+          <em className="text-accent italic font-serif">backend and AI systems</em>.
         </h1>
         <p className="text-base text-muted leading-relaxed mb-8">
-          At Xylo AI Studios I build the ingestion and data-extraction layer of
-          a communications platform for financial-advisory firms: Python
-          services, PostgreSQL migrations and Google Cloud pipelines on live
-          client data. My coverage monitor replaced outages found by chance
-          after two to three weeks with a daily check, and it flagged a live
-          outage in its first runs. Before that, I spent three years as a
-          Technical Account Manager at Yardi, owning about 20 enterprise
-          clients through implementations, integrations and support. MS
+          I spent three years as a Technical Account Manager at Yardi, owning
+          about 20 enterprise clients through implementations, integrations
+          and support, and turning vague customer problems into clear specs
+          and working fixes. At Xylo AI Studios, a startup, I build the
+          ingestion and data-extraction layer of a communications platform:
+          Python services, PostgreSQL migrations and Google Cloud pipelines
+          running on live client data. My coverage-monitoring pipeline
+          replaced untraceable alerts with concrete signals and surfaced a
+          two-week outage nothing else had flagged. I&apos;m now also working
+          on authentication and identity security for the platform. MS
           Computer Science (AI/ML) at SFBU.
         </p>
         <div className="flex flex-wrap gap-4">
