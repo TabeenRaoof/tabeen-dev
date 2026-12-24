@@ -1,28 +1,57 @@
 ---
 title: "ProofShape"
-description: "Phone-based coarse 3D inspection for manufactured parts, comparing a supplier's photographed part against the buyer's CAD file."
-date: "2026-08-01"
+subtitle: "CS595 capstone · San Francisco Bay University · team of three · Third place, SFBU Capstone Expo"
+description: "Check a part's shape before it ships, with the supplier's phone and a printed calibration board: a 3D model in real millimetres, compared against the buyer's CAD file."
+date: "2026-12-05"
+dateRange: "Aug – Dec 2026"
 order: 5
 tags: ["Computer vision", "3D reconstruction"]
-stack: ["Python", "PyTorch", "Next.js", "TypeScript", "OpenAPI 3.1", "3D reconstruction", "generative completion", "OpenCV"]
+stack: ["Python", "FastAPI", "PyTorch", "VGGT", "OpenCV (ChArUco)", "Open3D", "TypeScript", "Vite", "three.js", "OpenAPI 3.1", "Gemini API", "Docker", "GitHub Actions"]
 github: "https://github.com/proofshape/proofshape"
-status: "In progress"
+status: "Complete"
 ---
 
 ## Overview
 
-CS595 capstone, started August 2026, three-person team.
+Our CS595 capstone at San Francisco Bay University, built with Yashi Dalwala and Mamadou B Jallow and advised by Prof. Ahmed Banafa. It won **third place at the SFBU Capstone Expo** on 5 December 2026.
 
-A supplier photographs a part on a printed reference sheet, guided by on-screen instructions. The system reconstructs a metric 3D model from the photos and compares it against the buyer's CAD file, returning a Pass / Fail / Rescan / Unverifiable report with a deviation heatmap.
+A buyer can't see a part before it ships. A supplier's photo doesn't measure anything, and a proper inspection means sending the part to a lab. ProofShape gives the buyer a measured answer from equipment every supplier already has: a phone and a printer.
 
-The report also includes a provenance mask that separates the surface actually measured from the camera from surface that was AI-completed to fill gaps the photos didn't cover — a Stereon-adjacent idea (see [Stereon](/research/stereon)) applied here to distinguishing observed geometry from inferred geometry, not to authenticity detection.
+## How it works
 
-## Milestones
+1. **The buyer creates an order** with a CAD file and a tolerance for each feature, and gets a printable sheet with the calibration board and the order code.
+2. **The supplier photographs the part on the board** in the phone's browser, with no app to install. An arrow leads them through 13 positions around and above the part, and each photo is checked on the phone for blur, exposure and duplicates before it uploads.
+3. **The server builds a 3D model in real millimetres.** The board gives each photo its camera pose and the true scale, and Meta's VGGT model predicts depth, fused into one mesh. A surface counts as Observed only if at least two photos from different angles saw it consistently.
+4. **It compares the model with the CAD** and returns Pass, Fail, Rescan or Unverifiable, with a heat map of where the part differs. On the demo Mac, 30 photos went from upload to a measured model in 47–50 seconds.
 
-- Authored and froze a versioned OpenAPI 3.1 contract decoupling the capture and reconstruction services, with per-endpoint fixtures and schema-validation tests — including a structural regression test enforcing the system's core safety invariant, that unobserved regions can never contribute to a Pass verdict.
-- Collected and validated the golden-capture benchmark dataset: five multi-view sets (~140 phone photos) of rigid parts on a ChArUco board across lighting conditions, with caliper-derived CAD ground truth.
-- Established the team's engineering baseline — enforced branch protection, required CI (lint and type checks), one-PR-per-story review workflow — and reviewed teammates' pull requests, catching data-integrity and cross-platform defects before merge.
+## The rules the verdict follows
 
-## Status
+- **A surface the camera never saw can't pass or fail a part.** It can only ask for a Rescan.
+- **Fail and Rescan are different answers.** A Fail is about the part; a Rescan is about the measurement. A false Rescan costs one more capture. A false Pass ships a bad part.
+- **It refuses tolerances it can't measure.** A critical tolerance below the measured floor, about 3.7 mm, makes the order Unverifiable before a single photo is taken.
+- **An AI never decides the verdict.** A vision-language model checks sampled photos for problems like a hand in the way or the wrong part, and it can only turn a Pass into a Rescan, never into a Fail.
 
-In progress, started August 2026.
+## What I built
+
+- **Reconstruction.** Board detection and each photo's camera pose. I traced why parts reconstructed up to 17% smaller than their CAD to how the metric scale was set, and with a teammate anchored the scale on the printed board instead. I also used VGGT's own confidence in fusion and in the Observed count, added per-stage latency measurement, built the container image, and set up and rehearsed the demo host on an M2 Max.
+- **Inspection.** Robust point-to-plane ICP for aligning the CAD to the model, and orientation-ambiguity detection: on a near-symmetric part, the feature that breaks the symmetry is often the defect, so when the runner-up alignment is within 20% of the best, the verdict is Rescan rather than an alignment that explains the defect away.
+- **Capture app.** The first upload page and camera access on a real iPhone, next-view scoring, the viewfinder's guidance arrow and on-target frame, auto-capture when the phone is on target and steady, a session that survives a reload or an outage, and a report that reads on a phone.
+- **Generative AI.** I chose the shape-completion model and built the completion stage and its disagreement map, which only suggests where one more photo would help most and never enters a verdict: a [Stereon](/research/stereon)-adjacent idea, separating observed geometry from inferred geometry. It needs a CUDA GPU, and neither host that served suppliers had one, so it didn't run at the expo.
+- **Ground truth and accuracy.** I printed and calipered the test parts, including a planted-defect pair (a control and a 4 mm hole shift), photographed the test sets, including the golden capture set with a teammate (about 140 phone photos of rigid parts on the board, across lighting conditions, with caliper-derived ground truth), and ran the ten-part accuracy review.
+- **Engineering process.** I set up the repository with branch protection and required CI, and wrote and froze the versioned OpenAPI 3.1 contract between the capture and reconstruction services, with a structural test enforcing the core rule that unobserved surface can never contribute to a Pass. I also wrote the sprint plan, the backlog and the decision log, made the definition of done checkable with a PR template and a story-state checker, and reviewed teammates' pull requests. The operating manual, the README and the expo poster were mine too.
+
+## How well it measures
+
+Measured on a few hand-sized printed parts on the board:
+
+- **Heights** read within 0.86 mm of calipers (the 95th percentile of five comparisons).
+- **In-plane edges** read only within 5.3 mm of calipers (eleven comparisons).
+- **Top faces** sat within 0.12 mm of the CAD (median) on all ten parts in the accuracy review.
+
+It's a coarse check, meant to screen for gross shape errors before a part ships, and it complements a coordinate measuring machine rather than replacing one. It doesn't catch small in-plane defects yet: the planted 4 mm hole shift read the same as its control.
+
+## Links
+
+- GitHub: [github.com/proofshape/proofshape](https://github.com/proofshape/proofshape)
+- Final report, expo poster and final presentation: [the final-submission release](https://github.com/proofshape/proofshape/releases/tag/final-submission)
+- Test photos: [Zenodo, 10.5281/zenodo.25445588](https://doi.org/10.5281/zenodo.25445588)
