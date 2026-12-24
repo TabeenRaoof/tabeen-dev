@@ -1,0 +1,49 @@
+---
+title: "Lintel"
+subtitle: "Solo project · SFBU NVIDIA DGX Spark Hackathon, presented 12 November 2026"
+description: "A prototype housing-application portal that sorts an applicant's uploaded documents for them, reading every page with plain rules and a self-hosted vision model."
+date: "2026-11-12"
+dateRange: "Oct – Nov 2026"
+order: 3
+tags: ["Computer vision", "LLM"]
+stack: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "React", "TypeScript", "Vite", "Tesseract OCR", "OpenCV", "PyMuPDF", "Ollama", "Gemma 3 4B", "Qwen3 32B", "NVIDIA DGX Spark", "Docker Compose", "GitHub Actions"]
+github: "https://github.com/TabeenRaoof/lintel"
+status: "Prototype"
+---
+
+## Overview
+
+A prototype I built solo for the SFBU NVIDIA DGX Spark Hackathon and presented on 12 November 2026. Lintel is a fictional portal for Canadian social-housing agencies.
+
+The problem is missing and mixed-up documents: a tax notice uploaded as the ID, the ID uploaded as the tax notice. I spent years supporting housing providers in Ontario, Alberta, Saskatchewan and BC, and I saw this every week. Each mix-up means a caseworker follow-up and a delay for a family. For applicants, especially older ones, a wall of upload boxes is frustrating.
+
+Lintel reviews and sorts an applicant's documents for them. It isn't fraud detection. It checks whether each one is the right document, for the right year, complete and readable, starting with the Canada Revenue Agency's Notice of Assessment, the tax notice applicants use to prove income.
+
+## How it works
+
+1. **One box.** The applicant drops every file in one place: PDFs or phone photos, in the iPhone's own photo format too.
+2. **Each page is read twice.** Plain rules read its text: straight from the PDF when it has a text layer (about 7 ms), otherwise after finding the page in the photo, straightening it, evening out the lighting and running OCR. A small self-hosted vision model, Gemma 3 4B, reads the same page for the document type and the tax year.
+3. **Pages are grouped into documents** in plain code, and each document is proposed for its place. Anything Lintel doesn't recognize is set aside, and the applicant checks the result before anything is added.
+4. **Warn, don't block.** Wrongly warning an applicant on a mandatory step is the costliest error, so the false-rejection rate is the primary metric. Applicants see plain-language warnings. Caseworkers see every check and can override any verdict with a note, and every change lands in an audit log. Every query is scoped to the caseworker's agency, with a test that proves one agency can't see another's applications.
+
+## On the DGX Spark
+
+It all ran on an NVIDIA DGX Spark, the kind of box that could sit in a housing office: documents never leave the building, unlike with a cloud API, and there's no fee per document.
+
+I also ran a much bigger model on the Spark, Qwen3 32B, as a second opinion. On 387 synthetic test pages, it caught all 20 look-alikes the small model had let through, and flagged 10 of the 367 real notices for a caseworker to double-check. The second opinion only ever adds a flag for the caseworker, never a warning for the applicant.
+
+## What I learned
+
+- **Neither reader was enough alone.** On the photos I built the sorter with, the rules sorted 6 of 16 documents correctly, the model 13, and the two together all 16.
+- **Synthetic photos were too easy.** On a 600-upload synthetic test set, kept apart from the set the thresholds were tuned on, the rules wrongly warned 1 of 283 valid uploads (an upper bound of 1.7% at 95% confidence), let none of the 317 that needed a warning through, and read the tax year right on all 350 readable notices, at 1.7 s for the 95th percentile. But when I printed synthetic documents and photographed them with a phone, the rules wrongly warned 7 of 11 notices. Real cameras, paper and light are the honest test.
+- **A model's confidence isn't evidence.** I compared three small vision models on the same 600 uploads, with the rule for picking one agreed before the runs. Two of them called every housing-office letter asking for a tax notice a tax notice, reporting 0.98 to 1.0 confidence. Model confidence never drives a decision in Lintel.
+
+## Privacy
+
+- Synthetic documents only, each stamped SPECIMEN. Real tax notices never entered the code, the repo or the shared Spark.
+- Self-hosted models only, through Ollama: no third-party AI API.
+- Files the applicant marks "Don't use" are deleted at confirmation, unconfirmed uploads after 7 days, and photo metadata is stripped.
+
+## What's next
+
+A fresh set of photos is the real test. The splits are by source document, so every photo and degraded copy of one notice stays in a single set, and the rules are frozen before the fresh set is scored.
